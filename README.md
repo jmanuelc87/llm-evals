@@ -1,6 +1,6 @@
 # LLM Evals
 
-Document pipeline and RAG evaluation for the Grupo México reports (financial statements, sustainability reports, code of conduct, and a BHP comparison). The project has three parts:
+Document pipeline and RAG evaluation over PDF reports (such as financial statements, sustainability reports, and codes of conduct). The project has three parts:
 
 1. **Pipeline** (`llm-evals`): turns PDFs into per-page text.
 2. **RAG agent** (`rag-agent`): answers questions over that text, with a configurable chat model from OpenAI, Claude or Gemini.

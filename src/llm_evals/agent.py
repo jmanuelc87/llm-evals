@@ -200,7 +200,7 @@ def build_vector_store(
 def make_search_tool(store: Chroma, k: int = TOP_K):
     @tool(response_format="content_and_artifact")
     def search_documents(query: str):
-        """Search the Grupo Mexico documents and return the most relevant passages with their sources."""
+        """Search the indexed documents and return the most relevant passages with their sources."""
         docs = store.similarity_search(query, k=k)
         content = "\n\n".join(
             f"[{doc.metadata.get('source')} p.{doc.metadata.get('page', '?')}]\n{doc.page_content}"
@@ -251,7 +251,7 @@ def ask_with_context(agent, question: str) -> tuple[str, list[str]]:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Ask questions about the Grupo Mexico documents."
+        description="Ask questions about the indexed documents."
     )
     parser.add_argument(
         "question", nargs="?", help="question to ask (default: interactive prompt)"
