@@ -27,7 +27,7 @@ from deepeval.metrics import (
 )
 from deepeval.test_case import LLMTestCase, LLMTestCaseParams
 
-from grupo_mexico_evals.agent import (
+from llm_evals.agent import (
     CLAUDE_MODELS,
     GEMINI_MODELS,
     OPENAI_CHAT_MODELS,
@@ -36,9 +36,9 @@ from grupo_mexico_evals.agent import (
     build_agent,
     build_vector_store,
 )
-from grupo_mexico_evals.report import RESULTS_DIR, convert, latest_run
-from grupo_mexico_evals.judge import OpenAIJudge
-from grupo_mexico_evals.rubrics import RUBRICS, parse_rubric
+from llm_evals.report import RESULTS_DIR, convert, latest_run
+from llm_evals.judge import OpenAIJudge
+from llm_evals.rubrics import RUBRICS, parse_rubric
 
 GOLDENS = Path("data/usable/rh_goldens.csv")
 DOCS_DIR = Path("docs")  # where the HTML reports are written
@@ -69,7 +69,7 @@ GEVAL_EXTRA_PARAMS = {
 
 
 def geval_metrics() -> list[GEval]:
-    """One GEval metric per rubric in ``grupo_mexico_evals.rubrics``."""
+    """One GEval metric per rubric in ``llm_evals.rubrics``."""
     metrics = []
     for name, prompt in RUBRICS.items():
         criteria, rubric = parse_rubric(prompt)

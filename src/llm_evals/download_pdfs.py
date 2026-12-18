@@ -2,7 +2,7 @@
 
 Standard library only. Example:
 
-    uv run python -m grupo_mexico_evals.download_pdfs <start-url> \
+    uv run python -m llm_evals.download_pdfs <start-url> \
         --output <output-dir> --depth 3
 """
 

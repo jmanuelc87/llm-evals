@@ -22,8 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from grupo_mexico_evals.agent import build_vector_store
-from grupo_mexico_evals.report import RESULTS_DIR
+from llm_evals.agent import build_vector_store
+from llm_evals.report import RESULTS_DIR
 
 BENCHMARK_FILE = "tests/test_benchmark.py"
 FAMILIES = ("all", "openai", "claude", "gemini")

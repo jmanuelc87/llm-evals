@@ -1,15 +1,15 @@
-# Grupo Mexico Evals
+# LLM Evals
 
 Document pipeline and RAG evaluation for the Grupo México reports (financial statements, sustainability reports, code of conduct, and a BHP comparison). The project has three parts:
 
-1. **Pipeline** (`grupo-mexico-evals`): turns PDFs into per-page text.
+1. **Pipeline** (`llm-evals`): turns PDFs into per-page text.
 2. **RAG agent** (`rag-agent`): answers questions over that text, with a configurable chat model from OpenAI, Claude or Gemini.
 3. **Evals** (`tests/test_benchmark.py`): scores the agent's answers with deepeval metrics, across the OpenAI, Claude and Gemini chat models.
 
 ## Layout
 
 ```
-src/grupo_mexico_evals/
+src/llm_evals/
   download_pdfs.py  crawls a website and downloads the PDFs it links to
   pipeline.py    PDF -> pages -> layout detection -> OCR / vision -> markdown
   dataset.py     generates eval goldens from the processed documents (deepeval Synthesizer)
@@ -51,7 +51,7 @@ EVAL_JUDGE_OUTPUT_PRICE=  # optional: USD per 1M output tokens for the eval judg
 ## 0. Download PDFs from a website
 
 ```bash
-uv run python -m grupo_mexico_evals.download_pdfs <start-url> -o <output-dir>
+uv run python -m llm_evals.download_pdfs <start-url> -o <output-dir>
 ```
 
 The script crawls same-site HTML pages starting from `<start-url>`, collects every `.pdf` link, and saves the files into `<output-dir>` (required). It uses only the standard library.
@@ -75,7 +75,7 @@ Some sites block automated clients. If the crawl finds no PDFs and prints `403 F
 ## 1. Pipeline: PDFs to text
 
 ```bash
-uv run grupo-mexico-evals -i data/raw -o data/processed
+uv run llm-evals -i data/raw -o data/processed
 ```
 
 For each PDF in the input folder, every page is rendered and then:
@@ -151,7 +151,7 @@ deepeval writes a JSON run file to `reports/`. `test_benchmark.py` registers an 
 To convert an existing run file by hand:
 
 ```bash
-uv run python -c "from pathlib import Path; from grupo_mexico_evals.report import convert; print(convert(Path('reports/<run-file>')))"
+uv run python -c "from pathlib import Path; from llm_evals.report import convert; print(convert(Path('reports/<run-file>')))"
 ```
 
 ## Tests

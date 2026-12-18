@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-from grupo_mexico_evals.download_pdfs import encode_url, fetch, filename_for
+from llm_evals.download_pdfs import encode_url, fetch, filename_for
 
 
 @pytest.mark.parametrize(
@@ -53,7 +53,7 @@ def test_fetch_encodes_non_ascii_url_and_referer():
         seen["referer"] = req.get_header("Referer")
         return FakeResp()
 
-    with patch("grupo_mexico_evals.download_pdfs.urlopen", side_effect=fake_urlopen):
+    with patch("llm_evals.download_pdfs.urlopen", side_effect=fake_urlopen):
         body, ctype = fetch(
             "https://www.gmexico.com/es/información.pdf",
             timeout=10,

@@ -1,6 +1,6 @@
 import pytest
 
-from grupo_mexico_evals.agent import PROVIDERS, build_model, load_documents, parse_model_spec
+from llm_evals.agent import PROVIDERS, build_model, load_documents, parse_model_spec
 
 
 @pytest.mark.parametrize(

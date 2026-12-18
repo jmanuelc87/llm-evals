@@ -11,8 +11,8 @@ from deepeval.synthesizer.config import (
 from deepeval.synthesizer.types import Evolution
 from dotenv import load_dotenv
 
-from grupo_mexico_evals.embedding import ThrottledOpenAIEmbedder
-from grupo_mexico_evals.judge import OpenAIJudge
+from llm_evals.embedding import ThrottledOpenAIEmbedder
+from llm_evals.judge import OpenAIJudge
 
 load_dotenv()
 

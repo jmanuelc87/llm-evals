@@ -7,7 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from grupo_mexico_evals.agent import CLAUDE_MODELS, GEMINI_MODELS, OPENAI_CHAT_MODELS
+from llm_evals.agent import CLAUDE_MODELS, GEMINI_MODELS, OPENAI_CHAT_MODELS
 
 RESULTS_DIR = Path("reports")
 TITLE_QUESTION_CHARS = 80  # question text kept in a test case's dropdown title
